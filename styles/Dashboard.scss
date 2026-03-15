@@ -1,0 +1,50 @@
+.dashboard {
+  height: calc(100vh - 120px);
+  background-color: rgb(202, 202, 202);
+
+  .chart-container {
+    position: relative;
+    height: 150px;
+    padding-left: 40px; // Y o'q uchun
+    padding-bottom: 30px; // X o'q uchun
+
+    .y-axis {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      font-size: 12px;
+
+      .y-tick {
+        position: relative;
+        left: -10px;
+      }
+    }
+
+    .x-axis {
+      position: absolute;
+      bottom: 0;
+      left: 30px;
+      display: flex;
+      justify-content: space-between;
+      width: calc(80px * 6); // 6 oy * 80px
+      font-size: 12px;
+
+      .x-tick {
+        text-align: center;
+        width: 60px;
+      }
+    }
+
+    .chart-lines {
+      position: absolute;
+      top: 0;
+      left: 40px;
+      width: calc(60px * 6); // SVG width
+      height: 130px;
+    }
+  }
+}

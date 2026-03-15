@@ -1,0 +1,54 @@
+'use client';
+
+import Link from 'next/link';
+import { teams } from '@/data/getTeams.js';
+
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Typography,
+} from '@mui/material';
+
+export default function Teams() {
+  return (
+    <div style={{ padding: 20 }}>
+      <Typography variant="h4" gutterBottom>
+        Teams
+      </Typography>
+
+      <TableContainer component={Paper}>
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell>ID</TableCell>
+              <TableCell>Team Name</TableCell>
+              <TableCell>Lead</TableCell>
+              <TableCell>Members</TableCell>
+            </TableRow>
+          </TableHead>
+
+          <TableBody>
+            {teams.map((team) => (
+              <TableRow key={team.id} hover>
+                <TableCell>{team.id}</TableCell>
+
+                <TableCell>
+                  <Link href={`/teams/${team.id}`}>{team.name}</Link>
+                </TableCell>
+
+                <TableCell>{team.lead}</TableCell>
+
+                <TableCell>{team.members.length}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </div>
+  );
+}
