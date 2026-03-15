@@ -1,4 +1,4 @@
-import { teams } from '../../data/getTeams';
+// pages/teams/[id].js
 import {
   Typography,
   Table,
@@ -9,25 +9,20 @@ import {
   TableRow,
   Paper,
 } from '@mui/material';
+import { teams } from '@/data/getTeams.js';
 
 export async function getStaticPaths() {
-  const paths = teams.map((team) => ({
-    params: { id: team.id.toString() },
-  }));
-
+  const paths = teams.map((team) => ({ params: { id: team.id.toString() } }));
   return { paths, fallback: false };
 }
 
 export async function getStaticProps({ params }) {
   const team = teams.find((t) => t.id === Number(params.id));
-
   return { props: { team } };
 }
 
 export default function TeamPage({ team }) {
-  if (!team) {
-    return <Typography>Team not found</Typography>;
-  }
+  if (!team) return <Typography>Team not found</Typography>;
 
   return (
     <div style={{ padding: 20 }}>
@@ -47,7 +42,6 @@ export default function TeamPage({ team }) {
               <TableCell>Role</TableCell>
             </TableRow>
           </TableHead>
-
           <TableBody>
             {team.members.map((member) => (
               <TableRow key={member.id}>
