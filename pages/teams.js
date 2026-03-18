@@ -1,4 +1,3 @@
-// pages/teams.js
 import {
   Typography,
   Table,
@@ -10,11 +9,9 @@ import {
   Paper,
 } from '@mui/material';
 import Link from 'next/link';
+import { teams } from '../data/getTeams.js'; // static import
 
 export async function getStaticProps() {
-  const res = await fetch('http://localhost:3000/api/teams');
-  const teams = await res.json();
-
   return {
     props: { teams },
   };
@@ -50,7 +47,7 @@ export default function TeamsPage({ teams }) {
               </TableRow>
             ))}
           </TableBody>
-        </Table>
+        </Table>{' '}
       </TableContainer>
     </div>
   );

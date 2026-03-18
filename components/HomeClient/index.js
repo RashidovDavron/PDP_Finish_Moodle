@@ -1,93 +1,99 @@
-'use client';
-import { useEffect, useState } from 'react';
-import { Box, Typography, Grid, Card, CardContent } from '@mui/material';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-} from 'chart.js';
-import { Bar } from 'react-chartjs-2';
+import EmployeeChart from '@/components/Layout/EmployeeChart';
+import TopCards from '@/components/TopCards';
+import React from 'react';
+import Notifications from '@/components/Notifications';
+import Layout from '@/components/Layout';
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend
-);
+export default function Dashboard() {
+  const teams = [
+    { key: 'a', name: 'Marketing', strength: 10, color: '#7762e3' },
+    { key: 'b', name: 'HR', strength: 5, color: '#58e5f5' },
+    { key: 'c', name: 'Developers', strength: 3, color: '#fabe7a' },
+    { key: 'd', name: 'Design', strength: 10, color: '#f58569' },
+  ];
 
-export default function HomeClient() {
-  const [data, setData] = useState(null);
+  const employees = [
+    { title: 'Inactive', size: 254, color: '#7762e3' },
+    { title: 'Active', size: 300, color: '#f58569' },
+    { title: 'Total', size: 3254, color: '#fabe7a' },
+  ];
 
-  useEffect(() => {
-    fetch('/api')
-      .then((res) => res.json())
-      .then((d) => setData(d))
-      .catch((err) => console.error(err));
-  }, []);
-
-  if (!data) return <Typography>Loading...</Typography>;
-
-  const teamsChartData = {
-    labels: data.teamsStrength.map((t) => t.team),
-    datasets: [
-      {
-        label: 'Members',
-        data: data.teamsStrength.map((t) => t.members),
-        backgroundColor: 'rgba(25, 118, 210, 0.7)',
-      },
-    ],
-  };
-
-  const teamsChartOptions = {
-    responsive: true,
-    plugins: {
-      legend: { display: false },
-      title: { display: true, text: 'Teams Strength', font: { size: 18 } },
-    },
-    scales: {
-      y: { beginAtZero: true, stepSize: 2 },
-    },
-  };
+  const maxStrength = Math.max(...teams.map((team) => team.strength));
 
   return (
-    <Box>
-      {/* Project Deliveries Cards */}
-      <Typography variant="h5" sx={{ mb: 0 }}>
-        Project Deliveries
-      </Typography>
-      <Grid container spacing={2}>
-        {data.projectDeliveries.map((project, i) => (
-          <Grid item xs={12} sm={6} md={4} key={i}>
-            <Card
-              sx={{
-                backgroundColor:
-                  project.status === 'Completed'
-                    ? '#4caf50'
-                    : project.status === 'On Time'
-                      ? '#2196f3'
-                      : '#f44336',
-                color: '#fff',
-              }}
-            >
-              <CardContent>
-                <Typography variant="h6">{project.project}</Typography>
-                <Typography variant="body1">{project.status}</Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
+    <div className="container">
+      <div className="row">
+        <div className="col-12 col-md-9">
+          <div className="row">
+            {/* Teams Strength */}
+            <div className="col-12 col-md-6 rounded border p-3">
+              <h2 className="text-center mb-4">Teams Strength</h2>
+              {teams.map((team, index) => {
+                const widthPercent = (team.strength / maxStrength) * 100;
+                return (
+                  <div className="col-12 mb-3" key={index}>
+                    <div className="d-flex justify-content-between mb-1">
+                      <span>{team.name}</span>
+                      <span>{team.strength}</span>
+                    </div>
+                    <div
+                      className="progress"
+                      style={{ height: '25px', borderRadius: '12px' }}
+                    >
+                      <div
+                        className="progress-bar"
+                        role="progressbar"
+                        style={{
+                          width: `${widthPercent}%`,
+                          backgroundColor: team.color,
+                          lineHeight: '25px',
+                          fontWeight: 'bold',
+                          color: '#fff',
+                        }}
+                      ></div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
 
-      {/* Teams Strength Chart */}
-      <Box>
-        <Bar data={teamsChartData} options={teamsChartOptions} />
-      </Box>
-    </Box>
+            {/* Employees */}
+            <div className="col-12 col-md-6 rounded border p-3">
+              <h2 className="text-center mb-4">Employees</h2>
+              <div className="d-flex align-items-center gap-3">
+                <ul>
+                  {employees.map((item, index) => (
+                    <li key={index}>
+                      <p>{item.title}</p>
+                      <h5 className="fw-bold">{item.size}</h5>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Rasm */}
+                <img
+                  src="https://www.pinclipart.com/picdir/big/348-3489549_programs-icon-clipart.png"
+                  alt="Employees"
+                  style={{
+                    width: '100%',
+                    height: '200px',
+                    objectFit: 'contain',
+                    borderRadius: '8px',
+                  }}
+                />
+              </div>
+            </div>
+
+            <EmployeeChart />
+          </div>
+        </div>
+
+        <div className="col-12 col-md-3">
+          <TopCards />
+
+          <Notifications />
+        </div>
+      </div>
+    </div>
   );
 }
